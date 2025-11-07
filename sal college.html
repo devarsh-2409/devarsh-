@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAL College - Excellence in Education</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Particle Background */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.5));
+        }
+        .logo:hover {
+            transform: scale(1.05) rotate(-2deg);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: #667eea;
+            text-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding-top: 80px;
+            position: relative;
+            z-index: 1;
+        }
+        .page {
+            display: none;
+            min-height: 100%;
+            animation: pageSlide 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes pageSlide {
+            from {
+                opacity: 0;
+                transform: translateX(100px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+        /* Home Page */
+        .hero {
+            height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            z-index: -1;
+        }
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: float 20s infinite ease-in-out;
+        }
+        .shape:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.4), transparent);
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        .shape:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(118, 75, 162, 0.4), transparent);
+            top: 60%;
+            left: 70%;
+            animation-delay: 2s;
+        }
+        .shape:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.3), transparent);
+            top: 70%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translate(50px, -50px) rotate(90deg) scale(1.1);
+            }
+            50% {
+                transform: translate(-30px, -100px) rotate(180deg) scale(0.9);
+            }
+            75% {
+                transform: translate(-80px, -30px) rotate(270deg) scale(1.05);
+            }
+        }
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 900px;
+            padding: 2rem;
+        }
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleReveal 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            filter: drop-shadow(0 0 30px rgba(102, 126, 234, 0.5));
+            line-height: 1.2;
+        }
+        @keyframes titleReveal {
+            from {
+                opacity: 0;
+                transform: translateY(-80px) scale(0.5);
+                filter: blur(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+        .hero p {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #b0b0b0;
+            animation: fadeInUp 1s ease 0.4s backwards;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 3rem 0;
+            animation: fadeInUp 1s ease 0.8s backwards;
+        }
+        .stat-box {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .stat-box:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .stat-label {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 1s backwards;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.6);
+        }
+        .cta-button-secondary {
+            background: transparent;
+            border: 2px solid #667eea;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-20px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 25px;
+            position: relative;
+        }
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            background: #667eea;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            animation: scrollDot 2s infinite;
+        }
+        @keyframes scrollDot {
+            0% {
+                top: 10px;
+                opacity: 1;
+            }
+            100% {
+                top: 30px;
+                opacity: 0;
+            }
+        }
+        /* Courses Page */
+        .courses-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            animation: fadeInUp 0.8s ease;
+        }
+        .section-header h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.3));
+        }
+        .section-header p {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+        }
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+        .course-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 3rem;
+            border-radius: 25px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .course-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(102, 126, 234, 0.3);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+        .course-card:hover::before {
+            opacity: 1;
+        }
+        .course-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            animation: iconFloat 3s infinite ease-in-out;
+        }
+        @keyframes iconFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+        }
+        .course-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .course-card p {
+            color: #c0c0c0;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        .course-details {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        /* Course Detail Page */
+        .course-detail-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+        .course-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .course-header h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+        .course-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            color: #b0b0b0;
+            font-size: 1.1rem;
+        }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+        .detail-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .detail-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+        .detail-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .detail-card ul li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+            color: #c0c0c0;
+        }
+        .detail-card ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover {
+            color: #764ba2;
+            transform: translateX(-5px);
+        }
+        /* Login Page */
+        .login-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .login-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 4rem;
+            max-width: 500px;
+            width: 100%;
+            animation: loginSlide 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        @keyframes loginSlide {
+            from {
+                opacity: 0;
+                transform: scale(0.8) rotateX(90deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotateX(0deg);
+            }
+        }
+        .login-container h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: #b0b0b0;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.4s ease;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.4);
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+        }
+        .login-button {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .login-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.6);
+        }
+        /* Contact Page */
+        .contact-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border-radius: 25px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s ease;
+        }
+        .info-card:hover {
+            transform: translateX(15px) scale(1.02);
+            box-shadow: 0 25px 70px rgba(102, 126, 234, 0.3);
+        }
+        .info-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: iconFloat 3s infinite ease-in-out;
+        }
+        .info-card h3 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem;
+            border-radius: 25px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        .contact-form h3 {
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .contact-form textarea {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1rem;
+            min-height: 180px;
+            resize: vertical;
+            transition: all 0.4s ease;
+        }
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.4);
+        }
+        .map-container {
+            margin-top: 4rem;
+            border-radius: 25px;
+            overflow: hidden;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .map-placeholder {
+            text-align: center;
+            color: #b0b0b0;
+        }
+        .map-placeholder h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Footer */
+        footer {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem 5%;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #b0b0b0;
+            z-index: 1;
+        }
+        footer .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .footer-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: #667eea;
+        }
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+        .social-icons a {
+            font-size: 1.5rem;
+            color: #b0b0b0;
+            transition: all 0.3s ease;
+        }
+        .social-icons a:hover {
+            color: #667eea;
+            transform: translateY(-3px);
+        }
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .hero p {
+                font-size: 1.3rem;
+            }
+            .courses-grid, .detail-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-row {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #667eea;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.1s ease;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+        }
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            background: rgba(102, 126, 234, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+    <!-- Particle Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo" onclick="showPage('home')">SAL COLLEGE</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('courses')">Courses</a></li>
+                <li><a href="#" onclick="showPage('login')">Login</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <div class="hero-bg"></div>
+                <div class="floating-shapes">
+                    <div class="shape"></div>
+                    <div class="shape"></div>
+                    <div class="shape"></div>
+                </div>
+                <div class="hero-content">
+                    <h1>Welcome to SAL College</h1>
+                    <p>Shaping Minds, Building Futures</p>
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <div class="stat-number" data-target="5000">0</div>
+                            <div class="stat-label">Students</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number" data-target="200">0</div>
+                            <div class="stat-label">Faculty</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number" data-target="50">0</div>
+                            <div class="stat-label">Programs</div>
+                        </div>
+                    </div>
+                    <div class="cta-buttons">
+                        <a href="#" class="cta-button" onclick="showPage('courses')">Explore Courses</a>
+                        <a href="#" class="cta-button cta-button-secondary" onclick="showPage('contact')">Get in Touch</a>
+                    </div>
+                </div>
+                <div class="scroll-indicator" onclick="document.querySelector('.stats-row').scrollIntoView({behavior: 'smooth'})">
+                    <span></span>
+                </div>
+            </section>
+        </div>
+
+        <!-- Courses Page -->
+        <div id="courses" class="page">
+            <section class="courses-section">
+                <div class="section-header">
+                    <h1>Our Courses</h1>
+                    <p>Click on any course to explore detailed information</p>
+                </div>
+                <div class="courses-grid">
+                    <div class="course-card" onclick="showCourseDetail('computer-science')">
+                        <div class="course-icon">Computer</div>
+                        <h3>B.Tech in Computer Science</h3>
+                        <p>Master AI, ML, cloud computing, and software engineering with industry-aligned curriculum.</p>
+                        <div class="course-details">4 Years | Full-time | 120 Seats</div>
+                    </div>
+                    <div class="course-card" onclick="showCourseDetail('mechanical')">
+                        <div class="course-icon">Gear</div>
+                        <h3>B.Tech in Mechanical Engineering</h3>
+                        <p>Design, robotics, and sustainable engineering with hands-on lab experience.</p>
+                        <div class="course-details">4 Years | Full-time | 90 Seats</div>
+                    </div>
+                    <div class="course-card" onclick="showCourseDetail('nursing')">
+                        <div class="course-icon">Hospital</div>
+                        <h3>B.Sc in Nursing</h3>
+                        <p>Clinical training, patient care, and healthcare management with hospital internships.</p>
+                        <div class="course-details">4 Years | Full-time | 60 Seats</div>
+                    </div>
+                    <div class="course-card" onclick="showCourseDetail('mba')">
+                        <div class="course-icon">Briefcase</div>
+                        <h3>MBA in Business Administration</h3>
+                        <p>Leadership, strategy, and entrepreneurship with global exposure.</p>
+                        <div class="course-details">2 Years | Full-time | 80 Seats</div>
+                    </div>
+                    <div class="course-card" onclick="showCourseDetail('design')">
+                        <div class="course-icon">Palette</div>
+                        <h3>B.Des in Design</h3>
+                        <p>UI/UX, graphic design, and product innovation in creative studios.</p>
+                        <div class="course-details">4 Years | Full-time | 50 Seats</div>
+                    </div>
+                    <div class="course-card" onclick="showCourseDetail('agriculture')">
+                        <div class="course-icon">Seedling</div>
+                        <h3>B.Sc in Agriculture</h3>
+                        <p>Modern farming, agribusiness, and sustainable practices with field training.</p>
+                        <div class="course-details">4 Years | Full-time | 70 Seats</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Course Detail Pages (Hidden by default) -->
+        <div id="course-detail" class="page">
+            <section class="course-detail-section">
+                <a href="#" class="back-btn" onclick="showPage('courses')">< Back to Courses</a>
+                <div class="course-header">
+                    <h1 id="detail-title">Course Title</h1>
+                    <div class="course-meta">
+                        <span id="detail-duration">Duration</span> • 
+                        <span id="detail-seats">Seats</span> • 
+                        <span id="detail-fees">Fees</span>
+                    </div>
+                </div>
+                <div class="detail-grid">
+                    <div class="detail-card">
+                        <h3>Overview</h3>
+                        <p id="detail-overview">Detailed course overview will appear here.</p>
+                    </div>
+                    <div class="detail-card">
+                        <h3>Curriculum Highlights</h3>
+                        <ul id="detail-curriculum">
+                            <li>Core subjects and electives</li>
+                        </ul>
+                    </div>
+                    <div class="detail-card">
+                        <h3>Career Opportunities</h3>
+                        <ul id="detail-career">
+                            <li>Job roles and industries</li>
+                        </ul>
+                    </div>
+                    <div class="detail-card">
+                        <h3>Eligibility & Admission</h3>
+                        <ul id="detail-eligibility">
+                            <li>Qualification requirements</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login" class="page">
+            <section class="login-section">
+                <div class="login-container">
+                    <h2>Student Portal</h2>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" placeholder="Enter your username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="login-button">Login</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page">
+            <section class="contact-section">
+                <div class="section-header">
+                    <h1>Contact Us</h1>
+                    <p>Get in touch with SAL College</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="info-card">
+                            <div class="info-icon">Location</div>
+                            <h3>Address</h3>
+                            <p>SAL College Campus<br>Education District<br>City, State - 123456</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">Phone</div>
+                            <h3>Phone</h3>
+                            <p>+91 1234567890<br>+91 0987654321</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">Email</div>
+                            <h3>Email</h3>
+                            <p>info@salcollege.edu<br>admissions@salcollege.edu</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">Clock</div>
+                            <h3>Office Hours</h3>
+                            <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 2:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h3>Send us a Message</h3>
+                        <form onsubmit="handleContact(event)">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" placeholder="Your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" placeholder="Your email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" placeholder="Your message" required></textarea>
+                            </div>
+                            <button type="submit" class="login-button">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <h3>Location on Map</h3>
+                        <p>Located in the heart of the education district</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#" onclick="showPage('home')">Home</a>
+                <a href="#" onclick="showPage('courses')">Courses</a>
+                <a href="#" onclick="showPage('login')">Login</a>
+                <a href="#" onclick="showPage('contact')">Contact</a>
+            </div>
+            <div class="social-icons">
+                <a href="#">Facebook</a>
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+                <a href="#">LinkedIn</a>
+            </div>
+            <p>&copy; 2025 SAL College. All rights reserved. | Excellence in Education</p>
+        </div>
+    </footer>
+
+    <script>
+        // Particle Background
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particlesArray = [];
+        const numberOfParticles = 100;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+                if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(102, 126, 234, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+                for (let j = i; j < particlesArray.length; j++) {
+                    const dx = particlesArray[i].x - particlesArray[j].x;
+                    const dy = particlesArray[i].y - particlesArray[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 100) {
+                        ctx.strokeStyle = `rgba(102, 126, 234, ${0.2 * (1 - distance / 100)})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
+                        ctx.lineTo(particlesArray[j].x, particlesArray[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        init();
+        animate();
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init();
+        });
+
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            setTimeout(() => {
+                cursorFollower.style.left = e.clientX + 'px';
+                cursorFollower.style.top = e.clientY + 'px';
+            }, 100);
+        });
+        document.querySelectorAll('a, button, .course-card, .logo').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+                cursorFollower.style.transform = 'translate(-50%, -50%) scale(1.5)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                cursorFollower.style.transform = 'translate(-50%, -50%) scale(1)';
+            });
+        });
+
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (pageId === 'home') {
+                counterAnimated = false;
+            }
+        }
+
+        // Course Detail Data
+        const courseData = {
+            'computer-science': {
+                title: 'B.Tech in Computer Science',
+                duration: '4 Years',
+                seats: '120 Seats',
+                fees: '₹1,20,000 per year',
+                overview: 'Our Computer Science program combines cutting-edge technologies like AI, Machine Learning, Cloud Computing, and Cybersecurity with practical, industry-aligned projects. Students work on real-world applications and collaborate with top tech companies.',
+                curriculum: [
+                    'Data Structures & Algorithms',
+                    'Artificial Intelligence & ML',
+                    'Cloud Computing (AWS/Azure)',
+                    'Cybersecurity & Ethical Hacking',
+                    'Full Stack Web Development',
+                    'Mobile App Development'
+                ],
+                career: [
+                    'Software Engineer',
+                    'AI/ML Engineer',
+                    'Data Scientist',
+                    'Cloud Architect',
+                    'DevOps Engineer',
+                    'Cybersecurity Analyst'
+                ],
+                eligibility: [
+                    '10+2 with Physics, Chemistry, Mathematics',
+                    'Minimum 60% aggregate',
+                    'Valid JEE Main / State Entrance Score'
+                ]
+            },
+            'mechanical': {
+                title: 'B.Tech in Mechanical Engineering',
+                duration: '4 Years',
+                seats: '90 Seats',
+                fees: '₹1,10,000 per year',
+                overview: 'Focus on design, manufacturing, robotics, and sustainable engineering. Our state-of-the-art labs include 3D printing, CNC machines, and automotive testing facilities.',
+                curriculum: [
+                    'Thermodynamics & Heat Transfer',
+                    'Robotics & Automation',
+                    'CAD/CAM & 3D Printing',
+                    'Automobile Engineering',
+                    'Renewable Energy Systems',
+                    'Finite Element Analysis'
+                ],
+                career: [
+                    'Design Engineer',
+                    'Automotive Engineer',
+                    'Robotics Specialist',
+                    'Manufacturing Manager',
+                    'R&D Engineer',
+                    'Project Manager'
+                ],
+                eligibility: [
+                    '10+2 with PCM',
+                    'Minimum 55% aggregate',
+                    'JEE Main / State Entrance Exam'
+                ]
+            },
+            'nursing': {
+                title: 'B.Sc in Nursing',
+                duration: '4 Years',
+                seats: '60 Seats',
+                fees: '₹95,000 per year',
+                overview: 'Comprehensive clinical training with 2000+ hours of hospital internship. Affiliated with leading multispecialty hospitals for hands-on experience.',
+                curriculum: [
+                    'Anatomy & Physiology',
+                    'Community Health Nursing',
+                    'Pediatric Nursing',
+                    'Critical Care Nursing',
+                    'Nursing Research',
+                    'Healthcare Management'
+                ],
+                career: [
+                    'Staff Nurse',
+                    'Critical Care Nurse',
+                    'Nursing Supervisor',
+                    'Public Health Nurse',
+                    'Clinical Instructor',
+                    'Healthcare Administrator'
+                ],
+                eligibility: [
+                    '10+2 with Physics, Chemistry, Biology',
+                    'Minimum 50% in PCB',
+                    'NEET qualified preferred'
+                ]
+            },
+            'mba': {
+                title: 'MBA in Business Administration',
+                duration: '2 Years',
+                seats: '80 Seats',
+                fees: '₹1,50,000 per year',
+                overview: 'Develop leadership and strategic thinking with case studies, live projects, and international immersion programs. 100% placement assistance.',
+                curriculum: [
+                    'Strategic Management',
+                    'Financial Analytics',
+                    'Digital Marketing',
+                    'Entrepreneurship',
+                    'Business Analytics',
+                    'Global Business Strategy'
+                ],
+                career: [
+                    'Business Consultant',
+                    'Marketing Manager',
+                    'Financial Analyst',
+                    'HR Manager',
+                    'Startup Founder',
+                    'Operations Head'
+                ],
+                eligibility: [
+                    'Graduation in any discipline',
+                    'Minimum 50% aggregate',
+                    'CAT/MAT/CMAT score'
+                ]
+            },
+            'design': {
+                title: 'B.Des in Design',
+                duration: '4 Years',
+                seats: '50 Seats',
+                fees: '₹1,30,000 per year',
+                overview: 'Creative studio environment with focus on UI/UX, product design, and visual communication. Portfolio development with industry mentors.',
+                curriculum: [
+                    'UI/UX Design',
+                    'Graphic Design',
+                    'Product Design',
+                    'Design Thinking',
+                    'Motion Graphics',
+                    'Brand Identity'
+                ],
+                career: [
+                    'UI/UX Designer',
+                    'Product Designer',
+                    'Graphic Designer',
+                    'Creative Director',
+                    'Design Consultant',
+                    'Freelance Designer'
+                ],
+                eligibility: [
+                    '10+2 in any stream',
+                    'Design aptitude test',
+                    'Portfolio submission'
+                ]
+            },
+            'agriculture': {
+                title: 'B.Sc in Agriculture',
+                duration: '4 Years',
+                seats: '70 Seats',
+                fees: '₹85,000 per year',
+                overview: 'Modern farming techniques, agribusiness, and sustainable practices. 500+ acres of experimental farms for practical training.',
+                curriculum: [
+                    'Crop Science',
+                    'Soil Science',
+                    'Agribusiness Management',
+                    'Precision Farming',
+                    'Organic Farming',
+                    'Agricultural Economics'
+                ],
+                career: [
+                    'Agricultural Officer',
+                    'Farm Manager',
+                    'Agri-Business Consultant',
+                    'Seed Technologist',
+                    'Research Scientist',
+                    'Extension Officer'
+                ],
+                eligibility: [
+                    '10+2 with PCB or Agriculture',
+                    'Minimum 50% aggregate',
+                    'State agriculture entrance'
+                ]
+            }
+        };
+
+        // Show Course Detail
+        function showCourseDetail(courseId) {
+            const data = courseData[courseId];
+            if (!data) return;
+
+            // Update content
+            document.getElementById('detail-title').textContent = data.title;
+            document.getElementById('detail-duration').textContent = data.duration;
+            document.getElementById('detail-seats').textContent = data.seats;
+            document.getElementById('detail-fees').textContent = data.fees;
+            document.getElementById('detail-overview').textContent = data.overview;
+
+            // Update lists
+            document.getElementById('detail-curriculum').innerHTML = data.curriculum.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('detail-career').innerHTML = data.career.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('detail-eligibility').innerHTML = data.eligibility.map(item => `<li>${item}</li>`).join('');
+
+            showPage('course-detail');
+        }
+
+        // Form Handlers
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const button = e.target.querySelector('.login-button');
+            button.textContent = 'Logging in...';
+            setTimeout(() => {
+                alert(`Welcome, ${username}! Login successful.`);
+                button.textContent = 'Login';
+                e.target.reset();
+            }, 1500);
+        }
+
+        function handleContact(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const button = e.target.querySelector('.login-button');
+            button.textContent = 'Sending...';
+            setTimeout(() => {
+                alert(`Thank you, ${name}! We'll get back to you soon.`);
+                button.textContent = 'Send Message';
+                e.target.reset();
+            }, 1500);
+        }
+
+        // Animated Counter
+        let counterAnimated = false;
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+            const updateCounter = () => {
+                current += increment;
+                if (current < target) {
+                    element.textContent = Math.floor(current) + '+';
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target + '+';
+                }
+            };
+            updateCounter();
+        }
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !counterAnimated) {
+                    counterAnimated = true;
+                    document.querySelectorAll('.stat-number').forEach(counter => {
+                        animateCounter(counter);
+                    });
+                }
+            });
+        });
+        const statsRow = document.querySelector('.stats-row');
+        if (statsRow) observer.observe(statsRow);
+
+        // Typing Effect
+        const heroTitle = document.querySelector('.hero h1');
+        if (heroTitle) {
+            const text = heroTitle.textContent;
+            heroTitle.textContent = '';
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    heroTitle.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, 100);
+                }
+            }
+            setTimeout(type, 500);
+        }
+
+        // Parallax Shapes
+        document.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.shape');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            shapes.forEach((shape, i) => {
+                const speed = (i + 1) * 20;
+                shape.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
